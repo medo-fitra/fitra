@@ -14,12 +14,12 @@
 </head>
 <body>
 <main>
-<a id="dl" href="https://github.com/medo-fitra/fitra/releases/download/v1.10/1-Fitra-1.10.apk" download="fitra-1.10.apk" aria-label="تحديث فطرة، تحميل ملف أندرويد">تحديث</a>
-<p id="ver">الإصدار 0.27</p>
+<a id="dl" href="https://github.com/medo-fitra/fitra/releases/download/v1.5-2/Fitra-1.5.apk" download="fitra-1.5.apk" aria-label="تحديث فطرة، تحميل ملف أندرويد">تحديث</a>
+<p id="ver">الإصدار 1.5</p>
 </main>
 <script>
 fetch("https://api.github.com/repos/medo-fitra/fitra/releases/latest",{cache:"no-store"}).then(function(r){return r.json()}).then(function(r){
-var v=(r.tag_name||"").replace(/^v/,"");
+var v=(r.tag_name||"").replace(/^v/,"").replace(/-\d+$/,"");
 var assets=r.assets||[];
 for(var i=0;i<assets.length;i++){if(/\.apk$/.test(assets[i].name)){var a=document.getElementById("dl");a.href=assets[i].browser_download_url;a.setAttribute("download","fitra-"+v+".apk");break;}}
 if(v){document.getElementById("ver").textContent="الإصدار "+v;}
