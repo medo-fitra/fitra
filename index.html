@@ -19,7 +19,7 @@
 </main>
 <script>
 fetch("https://api.github.com/repos/medo-fitra/fitra/releases/latest",{cache:"no-store"}).then(function(r){return r.json()}).then(function(r){
-var v=(r.tag_name||"").replace(/^v/,"").replace(/-\d+$/,"");
+var v=(r.name||"").replace(/^Fitra\s*/,"").replace(/-\d+$/,"");
 var assets=r.assets||[];
 for(var i=0;i<assets.length;i++){if(/\.apk$/.test(assets[i].name)){var a=document.getElementById("dl");a.href=assets[i].browser_download_url;a.setAttribute("download","fitra-"+v+".apk");break;}}
 if(v){document.getElementById("ver").textContent="الإصدار "+v;}
